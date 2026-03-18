@@ -1,8 +1,48 @@
 @import "tailwindcss";
 
+/* 디자인 시스템 CSS 변수 (JSON 테마 기반) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: hsl(240, 6.7%, 15.1%);
+  --foreground: hsl(0, 0%, 100%);
+  /* Brand */
+  --color-blurple: #5865F2;
+  --color-blurple-dark: #3442D9;
+  --color-blurple-hover: #8891F2;
+  /* Neutral */
+  --color-white: #FFFFFF;
+  --color-not-quite-black: #23272A;
+  --color-dark-charcoal: #2C2F33;
+  --color-greyple: #99AAB5;
+  --color-off-white: #F6F6F6;
+  /* Semantic */
+  --color-success: #57F287;
+  --color-danger: #ED4245;
+  --color-warning: #FEE75C;
+  --color-info: #00B0F4;
+  /* Text */
+  --text-default: hsl(0, 0%, 100%);
+  --text-muted: hsl(230, 4.5%, 74.1%);
+  --text-link: #00B0F4;
+  /* Border */
+  --border-default: hsl(232.5, 3.96%, 60.4%);
+  --border-focus: #5865F2;
+  /* Spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-button: 8px;
+  /* Shadows */
+  --shadow-low: 0 1px 4px 0 rgba(0,0,0,0.14);
+  --shadow-medium: 0 4px 8px 0 rgba(0,0,0,0.16);
+  --shadow-high: 0 12px 24px 0 rgba(0,0,0,0.24);
 }
 
 @theme inline {
@@ -12,15 +52,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Microsoft JhengHei", sans-serif;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
