@@ -43,6 +43,8 @@ const defaultItems: NavItem[] = [
   { label: "게시판", href: "/board" },
 ];
 
+const NAVBAR_HEIGHT = 56;
+
 export function Navbar({ brand, items = defaultItems, drawerExtra, style, children, ...props }: NavbarProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -50,6 +52,12 @@ export function Navbar({ brand, items = defaultItems, drawerExtra, style, childr
     <>
       <nav
         style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          width: "100%",
+          zIndex: 100,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -107,6 +115,9 @@ export function Navbar({ brand, items = defaultItems, drawerExtra, style, childr
           <HamburgerIcon open={false} />
         </button>
       </nav>
+
+      {/* fixed 시 본문이 헤더에 가리지 않도록 높이만큼 spacer */}
+      <div style={{ height: NAVBAR_HEIGHT, flexShrink: 0 }} aria-hidden />
 
       {/* 햄버거 클릭 시 열리는 드로어 */}
       <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} side="right" width="280px">

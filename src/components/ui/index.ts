@@ -37,3 +37,5 @@ export { Grid } from "./Grid";
 export { Stack } from "./Stack";
 export { Divider } from "./Divider";
 export { Skeleton } from "./Skeleton";
+export { Swiper } from "./Swiper";
+export type { SwiperSlide } from "./Swiper";
